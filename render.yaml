@@ -1,0 +1,12 @@
+# Render Blueprint, free plan. Render > New > Blueprint > pick this repo.
+# Without DATABASE_URL the event log is kept in memory and starts fresh on each boot.
+services:
+  - type: web
+    name: lineview
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://bakshish123.github.io
