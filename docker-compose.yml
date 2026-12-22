@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      DATABASE_URL: postgres://lineview:lineview@db/lineview?sslmode=disable
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lineview
+      POSTGRES_PASSWORD: lineview
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lineview"]
+      interval: 2s
+      retries: 15
+volumes:
+  data:
