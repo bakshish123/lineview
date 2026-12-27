@@ -19,8 +19,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # Repository variable with the API's address. Without it the site runs on demo data only.
-          VITE_SERVER_URL: ${{ vars.SERVER_URL || 'none' }}
+          # The API on Render. Set the repository variable to use another one, or "none" for demo data only.
+          VITE_SERVER_URL: ${{ vars.SERVER_URL || 'https://lineview.onrender.com' }}
       - run: npm run build-storybook
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
